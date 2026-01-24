@@ -1,125 +1,125 @@
 :root {
-    --bg-color: #f0f0f0;
+    /* LIGHT MODE VARIABLES */
+    --bg-color: #f4f4f0;
+    --text-color: #1a1a1a;
+    --accent-color: #ff471a; /* Retro Red-Orange */
+    --border-color: #1a1a1a;
+    --header-bg: #e0e0dc;
     --panel-bg: #ffffff;
-    --primary: #ffeb3b; /* Comic Yellow */
-    --secondary: #00bcd4; /* Cyan */
-    --accent: #ff4081; /* Pop Pink */
-    --border: 3px solid #000000;
-    --shadow: 5px 5px 0px #000000;
 }
+
+[data-theme="dark"] {
+    /* DARK MODE VARIABLES */
+    --bg-color: #121212;
+    --text-color: #e0e0e0;
+    --accent-color: #00ff9d; /* Cyber Green */
+    --border-color: #e0e0e0;
+    --header-bg: #1e1e1e;
+    --panel-bg: #1e1e1e;
+}
+
+/* RESET & TYPOGRAPHY */
+* { box-sizing: border-box; margin: 0; padding: 0; }
 
 body {
     background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: 'Space Grotesk', sans-serif;
+    line-height: 1.6;
+    transition: background 0.3s, color 0.3s;
+}
+
+a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--accent-color); }
+a:hover { background-color: var(--accent-color); color: var(--bg-color); }
+
+/* NAVBAR */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    padding: 20px;
+    border-bottom: 2px solid var(--border-color);
+    position: sticky;
+    top: 0;
+    background: var(--bg-color);
+    z-index: 100;
+}
+
+.badge-name {
     font-family: 'Space Mono', monospace;
-    margin: 0;
-    padding: 20px;
-    background-image: radial-gradient(#000000 1px, transparent 1px);
-    background-size: 20px 20px; /* Halftone dot effect */
-}
-
-h1, h2, h3, h4 {
-    font-family: 'Bangers', cursive;
-    letter-spacing: 1px;
-    margin: 0 0 10px 0;
-}
-
-/* LAYOUT GRID */
-.comic-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 20px;
-    max-width: 1000px;
-    margin: 0 auto;
-}
-
-/* PANEL STYLE */
-.comic-panel {
-    background: var(--panel-bg);
-    border: var(--border);
-    box-shadow: var(--shadow);
-    padding: 20px;
-    transition: transform 0.2s;
-}
-
-.comic-panel:hover {
-    transform: translate(-2px, -2px);
-    box-shadow: 7px 7px 0px #000000;
-}
-
-/* HERO SECTION */
-.hero {
-    max-width: 1000px;
-    margin: 0 auto 20px auto;
-    background-color: var(--primary);
-    text-align: center;
-    padding: 40px;
-}
-
-.speech-bubble {
-    background: white;
-    border: var(--border);
-    display: inline-block;
-    padding: 10px 20px;
-    border-radius: 50%;
-    margin-bottom: 20px;
-    position: relative;
-}
-
-.stat-box {
-    background: black;
-    color: white;
-    display: inline-block;
+    font-weight: 700;
+    border: 2px solid var(--border-color);
     padding: 5px 10px;
-    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 4px 4px 0px var(--border-color);
+    transition: transform 0.1s;
 }
 
-/* BADGES */
-.badge {
-    background: var(--secondary);
-    border: 2px solid black;
-    padding: 3px 8px;
-    font-size: 0.8em;
-    font-weight: bold;
-    margin-right: 5px;
-    display: inline-block;
-    margin-bottom: 5px;
+.badge-name:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0px var(--border-color); }
+
+.toggle-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.2rem;
+    color: var(--text-color);
 }
+
+/* CONTAINER */
+.container { max-width: 800px; margin: 40px auto; padding: 0 20px; }
+
+.intro { margin-bottom: 60px; font-size: 1.5rem; font-weight: 400; }
+
+/* ACCORDION STYLES */
+.accordion-item { border-bottom: 2px solid var(--border-color); }
+
+.accordion-header {
+    width: 100%;
+    text-align: left;
+    background: none;
+    border: none;
+    padding: 20px 0;
+    font-size: 2rem;
+    font-family: 'Space Mono', monospace;
+    font-weight: 700;
+    color: var(--text-color);
+    cursor: pointer;
+    transition: color 0.2s;
+    display: flex;
+    justify-content: space-between;
+}
+
+.accordion-header:hover { color: var(--accent-color); }
+
+/* Hide content by default */
+.accordion-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease-out;
+}
+
+.content-inner { padding: 0 0 40px 10px; border-left: 2px dashed var(--border-color); margin-left: 10px; }
 
 /* ENTRIES */
-.job-entry, .project-card {
-    border-top: 2px dashed black;
-    padding-top: 10px;
-    margin-top: 10px;
-}
+.timeline-entry, .project-entry, .pub-entry { margin-bottom: 30px; }
+.timeline-entry h3 { font-size: 1.3rem; margin-bottom: 5px; }
+.meta { font-family: 'Space Mono', monospace; font-size: 0.9rem; color: var(--accent-color); display: block; margin-bottom: 10px; }
 
-.date {
-    background: var(--accent);
-    color: white;
-    padding: 2px 6px;
-    font-size: 0.8em;
-    border: 1px solid black;
-}
-
-.action-btn {
-    display: block;
-    background: white;
-    border: var(--border);
-    box-shadow: 3px 3px 0px black;
-    text-decoration: none;
-    color: black;
-    font-weight: bold;
+/* FOOTER / THE END */
+.the-end {
     text-align: center;
-    padding: 10px;
-    margin-top: 10px;
+    padding: 100px 20px;
+    background: var(--header-bg);
+    margin-top: 50px;
+    border-top: 2px solid var(--border-color);
 }
 
-.action-btn:hover {
-    background: var(--primary);
-}
+.the-end h2 { font-family: 'Space Mono', monospace; font-size: 3rem; margin-bottom: 20px; }
 
-/* MOBILE FIX */
-@media (max-width: 768px) {
-    .comic-grid {
-        grid-template-columns: 1fr;
-    }
+.social-links { display: flex; gap: 20px; justify-content: center; margin-bottom: 30px; }
+.social-links a { font-size: 1.2rem; border-bottom: 2px solid var(--text-color); }
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+    .accordion-header { font-size: 1.5rem; }
+    .intro { font-size: 1.2rem; }
 }

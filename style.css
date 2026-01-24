@@ -1,0 +1,125 @@
+:root {
+    --bg-color: #f0f0f0;
+    --panel-bg: #ffffff;
+    --primary: #ffeb3b; /* Comic Yellow */
+    --secondary: #00bcd4; /* Cyan */
+    --accent: #ff4081; /* Pop Pink */
+    --border: 3px solid #000000;
+    --shadow: 5px 5px 0px #000000;
+}
+
+body {
+    background-color: var(--bg-color);
+    font-family: 'Space Mono', monospace;
+    margin: 0;
+    padding: 20px;
+    background-image: radial-gradient(#000000 1px, transparent 1px);
+    background-size: 20px 20px; /* Halftone dot effect */
+}
+
+h1, h2, h3, h4 {
+    font-family: 'Bangers', cursive;
+    letter-spacing: 1px;
+    margin: 0 0 10px 0;
+}
+
+/* LAYOUT GRID */
+.comic-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+/* PANEL STYLE */
+.comic-panel {
+    background: var(--panel-bg);
+    border: var(--border);
+    box-shadow: var(--shadow);
+    padding: 20px;
+    transition: transform 0.2s;
+}
+
+.comic-panel:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 7px 7px 0px #000000;
+}
+
+/* HERO SECTION */
+.hero {
+    max-width: 1000px;
+    margin: 0 auto 20px auto;
+    background-color: var(--primary);
+    text-align: center;
+    padding: 40px;
+}
+
+.speech-bubble {
+    background: white;
+    border: var(--border);
+    display: inline-block;
+    padding: 10px 20px;
+    border-radius: 50%;
+    margin-bottom: 20px;
+    position: relative;
+}
+
+.stat-box {
+    background: black;
+    color: white;
+    display: inline-block;
+    padding: 5px 10px;
+    font-weight: bold;
+}
+
+/* BADGES */
+.badge {
+    background: var(--secondary);
+    border: 2px solid black;
+    padding: 3px 8px;
+    font-size: 0.8em;
+    font-weight: bold;
+    margin-right: 5px;
+    display: inline-block;
+    margin-bottom: 5px;
+}
+
+/* ENTRIES */
+.job-entry, .project-card {
+    border-top: 2px dashed black;
+    padding-top: 10px;
+    margin-top: 10px;
+}
+
+.date {
+    background: var(--accent);
+    color: white;
+    padding: 2px 6px;
+    font-size: 0.8em;
+    border: 1px solid black;
+}
+
+.action-btn {
+    display: block;
+    background: white;
+    border: var(--border);
+    box-shadow: 3px 3px 0px black;
+    text-decoration: none;
+    color: black;
+    font-weight: bold;
+    text-align: center;
+    padding: 10px;
+    margin-top: 10px;
+}
+
+.action-btn:hover {
+    background: var(--primary);
+}
+
+/* MOBILE FIX */
+@media (max-width: 768px) {
+    .comic-grid {
+        grid-template-columns: 1fr;
+    }
+}

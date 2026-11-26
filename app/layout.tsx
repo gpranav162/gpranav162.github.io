@@ -1,12 +1,14 @@
 import './globals.css'
 import type { Metadata, Viewport } from 'next'
-import { IBM_Plex_Sans, IBM_Plex_Mono } from 'next/font/google'
-import Nav from '@/components/Nav'
+import { Gochi_Hand, Bangers, Barlow_Condensed, Inter } from 'next/font/google'
+import Sidebar from '@/components/Sidebar'
 import Footer from '@/components/Footer'
 import { site } from '@/content/site'
 
-const sans = IBM_Plex_Sans({ subsets: ['latin'], weight: ['400', '500', '600', '700'], variable: '--font-plex-sans', display: 'swap' })
-const mono = IBM_Plex_Mono({ subsets: ['latin'], weight: ['400', '600'], variable: '--font-plex-mono', display: 'swap' })
+const hand = Gochi_Hand({ subsets: ['latin'], weight: '400', variable: '--font-hand', display: 'swap' })
+const comic = Bangers({ subsets: ['latin'], weight: '400', variable: '--font-comic', display: 'swap' })
+const cond = Barlow_Condensed({ subsets: ['latin'], weight: ['600', '700'], variable: '--font-cond', display: 'swap' })
+const read = Inter({ subsets: ['latin'], variable: '--font-read', display: 'swap' })
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -28,14 +30,14 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#f6f4ee' },
-    { media: '(prefers-color-scheme: dark)', color: '#121311' },
+    { media: '(prefers-color-scheme: light)', color: '#f7f4fb' },
+    { media: '(prefers-color-scheme: dark)', color: '#0c0a14' },
   ],
 }
 
 // Runs before paint: applies a saved theme choice, and says hi to anyone who opens DevTools.
 const boot = `try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}
-console.log('%c👋 Hi, fellow engineer.','font:600 14px monospace','\\nThis site is open source: https://github.com/gpranav162/gpranav162.github.io');`
+console.log('%cTHWIP! 👋 Hi, fellow engineer.','font:700 14px sans-serif;color:#ff2bb8','\\nThis site is open source: https://github.com/gpranav162/gpranav162.github.io');`
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -51,7 +53,7 @@ const jsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${sans.variable} ${mono.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${hand.variable} ${comic.variable} ${cond.variable} ${read.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: boot }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
@@ -60,8 +62,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a href="#main" className="skip">
           Skip to content
         </a>
-        <Nav />
-        <main id="main">{children}</main>
+        <div className="shell">
+          <Sidebar />
+          <main id="main" className="content">
+            {children}
+          </main>
+        </div>
         <Footer />
       </body>
     </html>

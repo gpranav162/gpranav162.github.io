@@ -23,8 +23,6 @@ Prosthetics researchers want to simulate a **person wearing the device**, not ju
 
 The code is an internal lab tool and isn't public, so this page describes the design.
 
-![Human model with the Open-Source Leg attached, in MuJoCo](combined-model)
-
 ## What I built
 
 **opensim2mujoco**, a Python package that runs the whole pipeline:
@@ -35,8 +33,6 @@ The code is an internal lab tool and isn't public, so this page describes the de
 4. **Export** the combined system to MuJoCo through MyoConverter, so the human and the device come out in one MJCF.
 
 **CAD restructuring.** The Open-Source Leg's Onshape model was one flat assembly, which produced a deeply nested robot description when exported. I reorganised it into hierarchical subassemblies, which **cut the depth of the generated URDF/MJCF tree by about 70%**. That made the export easier to inspect and made it reusable as a module in the pipeline above.
-
-![Generated MJCF tree before and after the restructure](tree-depth)
 
 **Signal generators.** For hardware testing, I wrote a generators module for the `opensourceleg` SDK: step, sine, ramp, square, sawtooth, triangle, exponential, replay of recorded data, and a **custom generator that takes a math expression** such as `0.3*sin(2*pi*1.5*t)`. The expression is parsed with Python's `ast` against a whitelist of operators and functions, so there's no `eval` and nothing unexpected can run on a robot driving real motors. I also rewrote the actuator module's documentation to match its updated API.
 

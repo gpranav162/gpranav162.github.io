@@ -25,8 +25,6 @@ Lean supply chains run with very little buffer, so a single disruption ripples t
 - **Explainability:** attention weights are projected into heatmaps that show which signals drove each diagnosis.
 - **Closing the loop:** the predicted recovery times feed a buffer-reallocation rule that redistributes inventory automatically.
 
-![Attention heatmap for a two-fault disruption](attention)
-
 ## Results
 
 - Multi-fault classification **F1 of 0.83** and time-to-recovery **MAE of about 4 days**, well ahead of the LSTM baseline.

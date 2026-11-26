@@ -1,143 +1,89 @@
 import Link from 'next/link'
-import Swarm from '@/components/Swarm'
-import ProjectCard from '@/components/ProjectCard'
-import { Arrow, FileText, GitHub, LinkedIn, Mail } from '@/components/Icons'
-import { experience, now, publications, site } from '@/content/site'
-import { getFeatured } from '@/lib/projects'
+import Panel from '@/components/Panel'
+import { Photo } from '@/components/Art'
+import { Book, GitHub, LinkedIn, Mail, Target, Wrench } from '@/components/Icons'
+import QuadrupedThumb from '@/components/thumbs/QuadrupedThumb'
+import GaitThumb from '@/components/thumbs/GaitThumb'
+import LidarThumb from '@/components/thumbs/LidarThumb'
+import SwarmThumb from '@/components/thumbs/SwarmThumb'
+import { catchphrase, hello, now, site } from '@/content/site'
+
+const icons = { wrench: Wrench, book: Book, target: Target }
 
 export default function Home() {
-  const featured = getFeatured()
-  const updated = new Date(now.updated + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', year: 'numeric' })
-
   return (
-    <div className="wrap">
-      <section className="hero" aria-labelledby="hero-title">
-        <div>
-          <p className="eyebrow">MS Robotics · University of Michigan</p>
-          <h1 id="hero-title">{site.name}</h1>
-          <p className="tagline">
-            I build robots end to end: <mark>the board, the firmware, the estimator, and the policy.</mark>
+    <div className="comic">
+      {/* headline + hello + now */}
+      <Panel className="c2 r2">
+        <div className="updates">
+          <div className="cell link latest">
+            <div className="panel sketch">
+              <h1>{catchphrase.title}</h1>
+              <p>{catchphrase.line}</p>
+              <span className="badge sketch">origin story →</span>
+              <Link className="hit" href="/about/" aria-label="Read my origin story on the About page" />
+            </div>
+          </div>
+          <p className="hello">{hello}</p>
+          <div className="now-list">
+            <div className="now-head">
+              <small>Now</small>
+              <span className="stamp">{now.lookingFor}</span>
+            </div>
+            {now.items.map((it) => {
+              const Icon = icons[it.icon as keyof typeof icons]
+              return (
+                <div className="now-item" key={it.label}>
+                  <Icon size={30} />
+                  <b>{it.label}</b>
+                  <span>{it.text}</span>
+                </div>
+              )
+            })}
+          </div>
+        </div>
+      </Panel>
+
+      <Panel className="r2 m1" href="/about/" caption="About" fill={<Photo folder="about" name="headshot" glyph="PGR" alt="Portrait of Pranav Ganesh Ram" />} />
+
+      {/* four live project panels: move your cursor over them */}
+      <Panel className="r2 m1" panelClass="playable" href="/projects/#quadruped-rl" label="Quadruped project" desc="Teaching a quadruped to walk blind" fill={<QuadrupedThumb />}>
+        <span className="play-hint">✋ move me</span>
+      </Panel>
+      <Panel className="c2" panelClass="playable" href="/projects/#opensim2mujoco" label="Open-Source Leg project" caption="opensim2mujoco · Open-Source Leg" capPos="br" fill={<GaitThumb />} style={{ minHeight: 280 }}>
+        <span className="play-hint">✋ scrub the gait cycle</span>
+      </Panel>
+      <Panel panelClass="playable" href="/projects/#lidar-odometry" label="LiDAR odometry project" caption="LiDAR odometry" capPos="br" fill={<LidarThumb />}>
+        <span className="play-hint">✋ drive the scanner</span>
+      </Panel>
+      <Panel panelClass="playable" href="/projects/#drone-swarm" label="Drone swarm project" caption="Five-drone swarm" capPos="br" fill={<SwarmThumb />}>
+        <span className="play-hint">✋ lead the swarm</span>
+      </Panel>
+
+      {/* not the end */}
+      <Panel className="c3" panelClass="tbc" fill={<span />}>
+        <p className="speech hello-bubble">
+          Say hello!
+          <a className="icon" href={`mailto:${site.email}`} aria-label="Email">
+            <Mail size={24} />
+          </a>
+          <a className="icon" href={site.links.github} target="_blank" rel="noopener" aria-label="GitHub">
+            <GitHub size={24} />
+          </a>
+          <a className="icon" href={site.links.linkedin} target="_blank" rel="noopener" aria-label="LinkedIn">
+            <LinkedIn size={24} />
+          </a>
+        </p>
+        <div className="tbc-inner">
+          <p className="tbc-next">
+            <b>Next issue…</b>
+            Summer 2027. Our hero joins a robotics team for his first big internship arc. Could it be yours?
           </p>
-          <p className="intro">{site.intro}</p>
-          <div className="btn-row">
-            <a className="btn btn-primary" href={site.links.resume} target="_blank" rel="noopener">
-              <FileText /> Resume
-            </a>
-            <a className="btn" href={site.links.github} target="_blank" rel="noopener">
-              <GitHub /> GitHub
-            </a>
-            <a className="btn" href={site.links.linkedin} target="_blank" rel="noopener">
-              <LinkedIn /> LinkedIn
-            </a>
-            <a className="btn" href={`mailto:${site.email}`}>
-              <Mail /> Email
-            </a>
+          <div className="tbc-arrow">
+            <span>TO BE CONTINUED…</span>
           </div>
         </div>
-        <figure className="figure-frame" style={{ margin: 0 }}>
-          <Swarm />
-          <figcaption className="figure-caption">
-            <span>
-              <span className="fig-label">FIG. 00</span> Leader-follower swarm. You&rsquo;re the leader.
-            </span>
-            <Link href="/projects/drone-swarm/">how it works →</Link>
-          </figcaption>
-        </figure>
-      </section>
-
-      <section className="section" aria-labelledby="now-title" style={{ paddingTop: 24 }}>
-        <h2 id="now-title" className="eyebrow" style={{ marginBottom: 10 }}>
-          Now
-        </h2>
-        <dl className="now">
-          {now.items.map((i) => (
-            <div key={i.label}>
-              <dt>{i.label}</dt>
-              <dd>{i.text}</dd>
-            </div>
-          ))}
-          <div className="now-foot">
-            <span className="pulse" aria-hidden="true" /> updated {updated}
-          </div>
-        </dl>
-      </section>
-
-      <section className="section" aria-labelledby="work-title">
-        <div className="section-head">
-          <h2 id="work-title">Selected work</h2>
-          <Link href="/projects/" className="mono" style={{ fontSize: '0.85rem' }}>
-            all projects →
-          </Link>
-        </div>
-        <div className="grid">
-          {featured.map((p, i) => (
-            <ProjectCard key={p.slug} project={p} index={i + 1} />
-          ))}
-        </div>
-      </section>
-
-      <section className="section" aria-labelledby="exp-title">
-        <div className="section-head">
-          <h2 id="exp-title">Experience</h2>
-          <span className="eyebrow">research · industry · school</span>
-        </div>
-        <ol className="timeline">
-          {experience.map((e) => (
-            <li key={e.org + e.when}>
-              <div className="tl-when">{e.when}</div>
-              <div>
-                <div className="tl-org">
-                  {e.org}
-                  {e.lab && <span className="lab"> · {e.lab}</span>}
-                </div>
-                <div className="tl-role">
-                  {e.role} · {e.place}
-                  {e.advisor && <> · {e.advisor}</>}
-                </div>
-                <p className="tl-sum">
-                  {e.summary}{' '}
-                  {e.project && (
-                    <Link href={`/projects/${e.project}/`} aria-label={`Project page for ${e.org}`}>
-                      project →
-                    </Link>
-                  )}
-                </p>
-              </div>
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      <section className="section" aria-labelledby="pub-title">
-        <div className="section-head">
-          <h2 id="pub-title">Publication</h2>
-        </div>
-        {publications.map((p) => (
-          <article className="pub" key={p.title}>
-            <h3>{p.title}</h3>
-            <div className="authors">
-              <strong>Pranav G.</strong>
-              {p.authors.replace('Pranav G.', '')}
-            </div>
-            <div className="venue">
-              {p.venue} · {p.status}
-            </div>
-            <p>{p.takeaway}</p>
-            <div className="btn-row">
-              {p.links.map((l) => (
-                <a key={l.href} className="btn" href={l.href} target="_blank" rel="noopener">
-                  {l.label}
-                </a>
-              ))}
-              {p.project && (
-                <Link className="btn" href={`/projects/${p.project}/`}>
-                  Project page <Arrow />
-                </Link>
-              )}
-            </div>
-          </article>
-        ))}
-      </section>
+      </Panel>
     </div>
   )
 }

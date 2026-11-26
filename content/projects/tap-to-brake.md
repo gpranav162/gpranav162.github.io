@@ -19,8 +19,6 @@ glyph: µA
 
 Power-assist wheelchair users need a way to brake that doesn't mean reaching for a joystick. The idea was a watch-style wearable: tap your wrist twice and the chair stops. A wearable like that only works if it is reliable, responds quickly, and doesn't need charging every day.
 
-![The Mk.3 wearable](wearable)
-
 ## What I built
 
 **Hardware.** I worked on the Mk.3 board: a custom 2-layer PCB with an ESP32-C3 Mini, an ICM-42688-P IMU, TP4056 Li-ion charging, a 3.3 V LDO, USB-C with ESD protection, and a coin vibration motor for haptic confirmation.
@@ -29,8 +27,6 @@ Power-assist wheelchair users need a way to brake that doesn't mean reaching for
 
 - Tap timing (`TAP_TMAX`, `TAP_TMIN`, `TAP_TAVG`) and thresholds (`TAP_MIN_JERK_THR`, `TAP_MAX_PEAK_TOL`) are set at register level. A calibration mode cycles through threshold presets with a button press, so I could tune sensitivity without reflashing.
 - **ESP-NOW vs. BLE:** the first version used ESP-NOW, with latency under 10 ms, but it was too power-hungry when idle. I moved to a **BLE GATT server**, trading a little latency for days of battery life.
-
-![Schematic, Mk.3](schematic)
 
 **Adaptive PID for the drive.** In MATLAB and Simulink, I designed the wheelchair-side controller as a hierarchy:
 

@@ -21,8 +21,6 @@ Formation flight is easy in simulation, because every drone knows every other dr
 
 We built a five-quadcopter swarm for the national Robofest 4.0 competition, where we placed in the top 5 of 115+ teams.
 
-![Five drones in formation](formation)
-
 ## What I built
 
 - **Hardware:** F330 frames with 2212 920 kV motors and 3S 3300 mAh packs. Each drone has a flight controller (Pixhawk 2.4.8 or SpeedyBee F405) and an **ESP32-S3 companion**, which talks to it over MAVLink and handles localisation and drone-to-drone links. The lead drone also carries a Raspberry Pi 4 to coordinate tasks.
@@ -30,8 +28,6 @@ We built a five-quadcopter swarm for the national Robofest 4.0 competition, wher
 - **Leader-follower control:** followers track an offset from the leader's estimated pose, sharing positions in real time.
 - **A synchronisation barrier over ESP-NOW:** every drone broadcasts its mission state, and nobody moves to the next state until all five have confirmed the same one. It's a small distributed handshake, and it's the difference between a formation and five independent drones.
 - **Simulation first:** the full mission ran in ROS2, Gazebo, and PX4 SITL before any propellers spun.
-
-![The same mission in Gazebo](simulation)
 
 ## Results
 

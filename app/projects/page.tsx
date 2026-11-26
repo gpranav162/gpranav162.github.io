@@ -1,33 +1,33 @@
 import type { Metadata } from 'next'
-import ProjectCard from '@/components/ProjectCard'
-import ProjectFilter from '@/components/ProjectFilter'
-import { getProjects, TAGS } from '@/lib/projects'
-import { site } from '@/content/site'
+import Panel from '@/components/Panel'
+import { Photo } from '@/components/Art'
+import { getProjects } from '@/lib/projects'
 
 export const metadata: Metadata = {
-  title: 'Work',
-  description: 'Projects in legged locomotion, state estimation, embedded systems, aerial robots, and simulation.',
+  title: 'Projects',
+  description: 'Legged locomotion, LiDAR odometry, drone swarms, prosthesis simulation, embedded wearables, and more.',
 }
+
+// Comic layout for the 8 projects, in order.
+const sizes = ['c2 r2', 'r2 m1', '', 'c2', 'c2 r2', 'r2 m1', '', 'c2']
 
 export default function ProjectsPage() {
   const projects = getProjects()
   return (
-    <div className="wrap">
-      <div className="project-head" style={{ paddingTop: 44 }}>
-        <p className="eyebrow">Work</p>
-        <h1>Things I&rsquo;ve built</h1>
-        <p className="lede">
-          Each page starts with a short summary (what it is, my role, the result), followed by the details. More code is on{' '}
-          <a href={site.links.github} target="_blank" rel="noopener">
-            GitHub
-          </a>
-          .
-        </p>
-      </div>
-      <ProjectFilter
-        tags={[...TAGS]}
-        items={projects.map((p, i) => ({ key: p.slug, tags: p.tags, node: <ProjectCard project={p} index={i + 1} /> }))}
-      />
+    <div className="comic">
+      {projects.map((p, i) => (
+        <Panel
+          key={p.slug}
+          id={p.slug}
+          className={sizes[i] ?? ''}
+          href={`/projects/${p.slug}/`}
+          label={p.title}
+          caption={p.title}
+          capPos="tr"
+          desc={p.summary}
+          fill={<Photo folder={p.slug} name="cover" glyph={p.glyph ?? p.title.slice(0, 2)} i={i} alt={p.title} />}
+        />
+      ))}
     </div>
   )
 }

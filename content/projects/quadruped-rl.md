@@ -22,8 +22,6 @@ glyph: RL
 
 A quadruped without cameras or LiDAR can't see the ground. All it knows is how its own joints and body have moved over the last fraction of a second. That turns out to be a lot: a slipping foot, a step that lands early, or a body that pitches forward all carry information about the terrain. The question is whether a policy can learn to read those cues quickly enough to change its gait mid-stride.
 
-![The policy walking on rough ground](hardware-walk)
-
 ## What I built
 
 I implemented **DreamWaQ** (Nahrendra et al., ICRA 2023) end to end: training in simulation, then deployment on the robot.
@@ -32,8 +30,6 @@ I implemented **DreamWaQ** (Nahrendra et al., ICRA 2023) end to end: training in
 - **Context estimator (CENet), a β-VAE.** It reads a short history of proprioceptive observations and encodes it into two things: an explicit estimate of body linear velocity, and a latent vector that summarises "what the ground feels like". The policy conditions on both. The β term keeps that latent smooth, so nearby terrains map to nearby codes.
 - **Thousands of robots in parallel** in Isaac Gym (legged_gym + rsl_rl), with a terrain curriculum that moves from flat ground to slopes, steps, and rough patches as the policy improves, and with randomised friction, payload, and pushes so it doesn't overfit to one simulator.
 - **Deployment:** the trained actor and estimator run onboard with the control stack, communicating through ROS2.
-
-![Training curriculum in Isaac Gym](sim-training)
 
 ## Results
 

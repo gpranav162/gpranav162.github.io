@@ -1,6 +1,5 @@
 // ─────────────────────────────────────────────────────────────────────────────
-// Everything on the site that is not a project page lives in this file.
-// Edit the text here; the pages pick it up automatically.
+// Everything on the site that is not a project write-up lives in this file.
 // Project pages live in content/projects/*.md
 // ─────────────────────────────────────────────────────────────────────────────
 
@@ -11,26 +10,34 @@ export const site = {
   title: 'Pranav Ganesh Ram · Robotics',
   description:
     'MS Robotics student at the University of Michigan working on legged locomotion, learning-based control, and sim-to-real transfer. Looking for Summer 2027 internships.',
-  tagline: 'I build robots end to end: the board, the firmware, the estimator, and the policy.',
-  intro:
-    'MS Robotics at the University of Michigan. Before this, I trained a quadruped to walk blind at IISc, benchmarked five LiDAR odometry methods on a low-cost spinning rangefinder, and flew five drones in formation.',
   email: 'pranavgr@umich.edu',
   links: {
     github: 'https://github.com/gpranav162',
     linkedin: 'https://www.linkedin.com/in/pranav-ganesh-ram',
-    scholar: '', // add a Google Scholar link once the paper is indexed
     resume: '/resume.pdf',
   },
 }
 
-// "Now" panel on the home page. Keep it honest and update it monthly.
+// The big headline card on the home page (the "Ballbot Always Wins" slot).
+// Alternatives if you want to swap:
+//   "Every robot falls. Mine learn to get back up."
+//   "Simulation is a promise. Hardware is the proof."
+export const catchphrase = {
+  title: 'Gravity always wins… until the controller learns.',
+  line: 'I build robots from the circuit board to the control policy, let the real world test them, and learn from every fall, chasing machines that move as naturally as living things do.',
+}
+
+export const hello =
+  "Hello there! I'm Pranav, a first-year MS Robotics student at the University of Michigan. I've trained a quadruped to walk blind, flown five drones in formation, and benchmarked LiDAR odometry on a sensor that spins on a servo. Next, I want to work on control policies for machines that walk, balance, and assist people."
+
+// "Now" panel on the home page. Update it monthly; `updated` shows as the stamp date.
 export const now = {
-  updated: '2026-11-25',
+  updated: '2026-11',
+  lookingFor: 'Open to Summer 2027 internships',
   items: [
-    { label: 'Studying', text: 'MS Robotics, University of Michigan (2026 to 2028)' },
-    { label: 'Looking for', text: 'Summer 2027 internships in legged locomotion, control, and sim-to-real' },
-    { label: 'Building', text: 'BotLab for ROB 550: SLAM and autonomous exploration on a differential-drive robot' },
-    { label: 'Taking', text: 'ROB 501 (Mathematics for Robotics) and ROB 550 (Robotic Systems Lab)' },
+    { icon: 'wrench', label: 'Building', text: 'BotLab for ROB 550: SLAM and autonomous exploration' },
+    { icon: 'book', label: 'Taking', text: 'ROB 501 Math for Robotics · ROB 550 Robotic Systems Lab' },
+    { icon: 'target', label: 'Chasing', text: 'Legged locomotion, learning-based control, sim-to-real' },
   ],
 }
 
@@ -43,204 +50,93 @@ export const researchInterests = [
   'Autonomous systems',
 ]
 
-export type Experience = {
-  when: string
-  org: string
-  lab?: string
-  role: string
-  place: string
-  advisor?: string
-  summary: string
-  project?: string // slug of the related project page
-}
-
-export const experience: Experience[] = [
-  {
-    when: '2026 to now',
-    org: 'University of Michigan',
-    role: 'MS in Robotics',
-    place: 'Ann Arbor, MI',
-    summary: 'Coursework in robot mathematics and a full-stack robotics systems lab (ArmLab, BotLab).',
-    project: 'armlab',
-  },
-  {
-    when: 'May to Oct 2025',
-    org: 'University of Michigan',
-    lab: 'Neurobionics Lab',
-    role: 'Robotics Research Intern',
-    place: 'Remote',
-    advisor: 'Prof. Elliott Rouse',
-    summary:
-      'Simulation tooling for the Open-Source Leg: a CAD-to-musculoskeletal-to-MuJoCo pipeline, a restructured OSL CAD model, and a signal-generator module.',
-    project: 'opensim2mujoco',
-  },
-  {
-    when: 'May to Jul 2025',
-    org: 'IIT Madras',
-    lab: 'Autonomous Vehicles Lab',
-    role: 'Perception Research Intern',
-    place: 'Chennai, India',
-    advisor: 'Prof. P.V. Manivannan',
-    summary: 'Calibration pipeline and a five-way scan-matching odometry benchmark on a low-cost rotating 2D LiDAR. First-author paper.',
-    project: 'lidar-odometry',
-  },
-  {
-    when: 'May to Jul 2024',
-    org: 'IISc Bangalore',
-    lab: 'Robert Bosch Centre for Cyber-Physical Systems',
-    role: 'Robotics & Controls Intern',
-    place: 'Bangalore, India',
-    advisor: 'Prof. Shishir Kolathaya',
-    summary: 'Implemented DreamWaQ, a blind RL locomotion policy, and deployed it on a 12-DoF quadruped with ROS2.',
-    project: 'quadruped-rl',
-  },
-  {
-    when: 'Dec 2023 to Jan 2024',
-    org: 'Thryv Mobility',
-    role: 'Mechatronics Engineering Intern',
-    place: 'Chennai, India',
-    summary: 'A wrist-worn tap-to-brake interface for a power-assist wheelchair, running at about 15 µA when idle.',
-    project: 'tap-to-brake',
-  },
-  {
-    when: '2022 to 2026',
-    org: 'NIT Tiruchirappalli',
-    role: 'B.Tech (Hons) Production Engineering, minor in EEE',
-    place: 'Trichy, India',
-    summary: 'Gold Medalist. CGPA 9.82/10, ranked first in the department three years running.',
-  },
-]
-
-export type Publication = {
-  title: string
-  authors: string
-  venue: string
-  status: string
-  takeaway: string
-  links: { label: string; href: string }[]
-  project?: string
-}
-
-export const publications: Publication[] = [
-  {
-    title: 'Implementation and Analysis of 2D LiDAR Odometry via Scan Matching Techniques',
-    authors: 'Pranav G., P.V. Manivannan',
-    venue: 'ICAARS 2025 · Springer LNICST',
-    status: 'To appear, Feb 2027',
-    takeaway:
-      'On a low-cost rotating LiDAR, feature-based ICP and NDT give most of the accuracy of an exhaustive grid search at a third to half of its runtime.',
-    links: [{ label: 'Preprint (PDF)', href: '/papers/lidar-odometry-preprint.pdf' }],
-    project: 'lidar-odometry',
-  },
-]
-
-export const honors = [
-  {
-    title: 'Gold Medalist, NIT Trichy',
-    when: '2022 to 2026',
-    text: 'Ranked first in the department for three consecutive years, and first of 1,000+ students university-wide in first year.',
-  },
-  {
-    title: 'Outstanding UG Final Year Project',
-    when: '2026',
-    text: 'Top 10% of department projects, for the cognitive supply-chain twin.',
-  },
-  {
-    title: 'Top 5, Robofest 4.0 Gujarat',
-    when: '2024',
-    text: 'Swarm Robotics category, out of 115+ teams nationally.',
-  },
-  {
-    title: '2nd Prize, TransfiNITTe Hackathon',
-    when: '2023',
-    text: 'A warehouse robot using vision-based localisation and RFID.',
-  },
-]
-
-export const leadership = [
-  {
-    title: 'Head, Robotics and Machine Intelligence (RMI)',
-    org: 'NIT Trichy',
-    when: '2023 to 2026',
-    text: 'Ran the technical projects and competition teams of the official robotics club. Taught hands-on workshops to 150+ students on robot mechanics and to 100+ school students on robotics basics.',
-  },
-  {
-    title: 'Research Ambassador',
-    org: 'Springer Nature India',
-    when: '2025 to 2026',
-    text: 'Organised campus events on open-access publishing and open science.',
-  },
-]
-
-// Each skill can point at the project that proves it.
-export const skills: { group: string; items: { name: string; project?: string }[] }[] = [
-  {
-    group: 'Control & learning',
-    items: [
-      { name: 'Deep RL (PPO)', project: 'quadruped-rl' },
-      { name: 'Sim-to-real', project: 'quadruped-rl' },
-      { name: 'PID / gain scheduling', project: 'tap-to-brake' },
-      { name: 'Kinematics (DH, PoE, IK)', project: 'armlab' },
-    ],
-  },
-  {
-    group: 'Estimation & perception',
-    items: [
-      { name: 'EKF sensor fusion', project: 'drone-swarm' },
-      { name: 'Scan matching (ICP, NDT)', project: 'lidar-odometry' },
-      { name: 'Camera calibration, PnP', project: 'armlab' },
-      { name: 'OpenCV' },
-    ],
-  },
-  {
-    group: 'Simulation',
-    items: [
-      { name: 'Isaac Gym', project: 'quadruped-rl' },
-      { name: 'MuJoCo', project: 'opensim2mujoco' },
-      { name: 'OpenSim', project: 'opensim2mujoco' },
-      { name: 'Gazebo', project: 'drone-swarm' },
-      { name: 'Simulink', project: 'tap-to-brake' },
-    ],
-  },
-  {
-    group: 'Embedded & hardware',
-    items: [
-      { name: 'ESP32 / ESP-IDF', project: 'tap-to-brake' },
-      { name: 'PCB design (EasyEDA)', project: 'tap-to-brake' },
-      { name: 'Pixhawk / ArduPilot', project: 'sentry-drone' },
-      { name: 'Raspberry Pi' },
-      { name: 'IMUs, LiDAR' },
-    ],
-  },
-  {
-    group: 'Software',
-    items: [
-      { name: 'Python' },
-      { name: 'C / C++' },
-      { name: 'ROS2', project: 'quadruped-rl' },
-      { name: 'PyTorch', project: 'quadruped-rl' },
-      { name: 'MATLAB' },
-      { name: 'Git' },
-    ],
-  },
-  {
-    group: 'CAD',
-    items: [
-      { name: 'Onshape', project: 'opensim2mujoco' },
-      { name: 'SolidWorks' },
-      { name: 'Creo' },
-      { name: 'Fusion 360' },
-    ],
-  },
-]
-
-// About page. Replace the placeholder paragraph with something true and specific.
 export const about = {
   paragraphs: [
-    "I'm a first-year MS Robotics student at the University of Michigan. The part of robotics I like most is where the math meets the motor: a policy that was perfect in simulation meets a gearbox with backlash, or an EKF meets a GPS having a bad day.",
-    'I studied Production Engineering at NIT Trichy, with a minor in Electrical and Electronics because I kept wanting to know what was inside the boxes I was designing. Most of my real education happened in the RMI robotics club, which I later led. We built drones that flew in formation, a drone that never had to land, and plenty of drones that crashed in between.',
-    'Since then I have worked in four very different places: a wheelchair startup in Chennai, a legged-robotics lab at IISc, a perception lab at IIT Madras, and the Neurobionics Lab at Michigan. The thread through all of it is getting controllers and estimators to survive contact with real hardware. Going forward, I want to work on control policies for dynamic machines: quadrupeds, humanoids, prostheses, and autonomous vehicles.',
+    'I studied Production Engineering at NIT Trichy, with a minor in Electrical and Electronics because I kept wanting to know what was inside the boxes I was designing. I graduated as the department’s gold medalist, but most of my real education happened in the RMI robotics club, which I later led.',
+    'Since then I’ve worked in four very different places: a wheelchair startup in Chennai, a legged-robotics lab at IISc, a perception lab at IIT Madras, and the Neurobionics Lab at Michigan. The thread through all of it is getting controllers and estimators to survive contact with real hardware. Next, I want to build control policies for dynamic machines: quadrupeds, humanoids, prostheses, and autonomous vehicles.',
   ],
   // Leave empty to hide. Example: "I cook a mean sambar and a terrible pizza."
   personal: [] as string[],
 }
+
+// About page panels. `media` is the image name in public/media/about/ (any extension);
+// until you add one, a comic-style placeholder is drawn instead.
+export type Panel = { title: string; text: string; href: string; media: string; glyph: string }
+
+export const journey: Panel[] = [
+  { title: 'MS Robotics @ University of Michigan', text: 'Robot mathematics and a full-stack robotics systems lab (ArmLab, BotLab). 2026 to 2028.', href: 'https://robotics.umich.edu/', media: 'umich', glyph: 'M' },
+  { title: 'Research Intern @ Neurobionics Lab', text: 'Simulation tooling for the Open-Source Leg: CAD to musculoskeletal model to MuJoCo. Remote, May to Oct 2025.', href: 'https://opensourceleg.org/', media: 'osl', glyph: 'OSL' },
+  { title: 'Perception Intern @ IIT Madras', text: 'Calibrated a rotating LiDAR and benchmarked five scan-matching odometry methods. May to Jul 2025.', href: 'https://www.iitm.ac.in/academics/departments/department-of-mechanical-engineering', media: 'iitm', glyph: 'IITM' },
+  { title: 'Robotics & Controls Intern @ IISc', text: 'Trained the DreamWaQ locomotion policy and deployed it on a 12-DoF quadruped. May to Jul 2024.', href: 'https://www.stochlab.com/', media: 'iisc', glyph: 'IISc' },
+  { title: 'Mechatronics Intern @ Thryv Mobility', text: 'A tap-to-brake wearable for power-assist wheelchairs, idling at about 15 µA. Dec 2023 to Jan 2024.', href: 'https://www.thryvmobility.com/', media: 'thryv', glyph: 'µA' },
+  { title: 'CGPA 9.82/10 @ NIT Trichy', text: 'B.Tech (Hons) in Production Engineering, minor in Electrical & Electronics. Gold Medalist. 2022 to 2026.', href: 'https://www.nitt.edu/home/academics/departments/prod/', media: 'nitt', glyph: 'NITT' },
+]
+
+export const positions: Panel[] = [
+  { title: 'Head @ Robotics and Machine Intelligence (RMI)', text: 'Ran the technical projects and competition teams of NIT Trichy’s robotics club, and taught workshops to 150+ students and 100+ school kids. 2023 to 2026.', href: 'https://rmi.nitt.edu/', media: 'rmi', glyph: 'RMI' },
+  { title: 'Research Ambassador @ Springer Nature', text: 'Organised campus events on open-access publishing and open science. 2025 to 2026.', href: 'https://www.springernature.com/gp/open-science', media: 'springer', glyph: 'OA' },
+]
+
+// "Trophy case" on the About page. The gold medal is mentioned elsewhere, so it isn't repeated here.
+export const trophies = [
+  { title: 'K.C. Mahindra Scholarship for Post Graduate Studies Abroad', when: '2026' },
+  { title: 'International Society of Automation (ISA) Scholarship', when: '2026' },
+  { title: 'Outstanding UG Final Year Project, top 10% of the department', when: '2026' },
+  { title: 'Top 5 of 115+ teams, Robofest 4.0 Gujarat (Swarm Robotics)', when: '2024' },
+  { title: '2nd Prize, TransfiNITTe hardware hackathon, NIT Trichy', when: '2023' },
+]
+
+export const skills: { group: string; items: string }[] = [
+  { group: 'Control & learning', items: 'Deep RL (PPO), sim-to-real, PID and gain scheduling, kinematics (DH, PoE, IK)' },
+  { group: 'Estimation & perception', items: 'EKF sensor fusion, ICP and NDT scan matching, camera calibration, OpenCV' },
+  { group: 'Simulation & software', items: 'Isaac Gym, MuJoCo, OpenSim, Gazebo, ROS2, Python, C/C++, PyTorch, MATLAB/Simulink' },
+  { group: 'Hardware & CAD', items: 'ESP32, Pixhawk/ArduPilot, Raspberry Pi, IMUs, LiDAR, PCB design (EasyEDA), Onshape, SolidWorks' },
+]
+
+// Publications page. Add new papers to the top of this list.
+export type Publication = {
+  slug: string
+  title: string
+  authors: { name: string; me?: boolean }[]
+  venue: string
+  series?: string
+  year: string
+  status: string
+  summary: string
+  findings: string[]
+  keywords: string[]
+  links: { label: string; href: string }[]
+  project?: string
+  bibtex: string
+}
+
+export const publications: Publication[] = [
+  {
+    slug: 'lidar-odometry-icaars-2025',
+    title: 'Implementation and Analysis of 2D LiDAR Odometry via Scan Matching Techniques',
+    authors: [{ name: 'Pranav G.', me: true }, { name: 'P.V. Manivannan' }],
+    venue: 'International Conference on Advancements in Automation, Robotics and Sensing (ICAARS 2025)',
+    series: 'Springer LNICST',
+    year: '2025',
+    status: 'Accepted · to appear Feb 2027',
+    summary:
+      'A real-world benchmark of five scan-matching odometry methods (ICP, multi-feature ICP, NDT, line-feature matching, and grid branch-and-bound) on a low-cost rotating single-beam LiDAR, comparing trajectory accuracy and runtime against a millimetre-accurate ground-truth path.',
+    findings: [
+      'Plain ICP is the fastest (about 30 to 50 ms per scan) but drifts the most (up to 0.12 m RMSE).',
+      'Grid branch-and-bound is the most accurate (0.07 m RMSE) and the slowest (about 200 to 270 ms per scan), so it suits periodic relocalisation better than odometry.',
+      'NDT and multi-feature ICP strike the balance (0.08 to 0.09 m RMSE at moderate cost), which makes them the practical choice for resource-constrained robots.',
+    ],
+    keywords: ['LiDAR odometry', 'Scan matching', 'ICP', 'NDT', 'Feature-based matching', 'Branch-and-bound'],
+    links: [{ label: 'Preprint (PDF)', href: '/papers/lidar-odometry-preprint.pdf' }],
+    project: 'lidar-odometry',
+    bibtex: `@inproceedings{pranav2025lidar,
+  title     = {Implementation and Analysis of 2D LiDAR Odometry via Scan Matching Techniques},
+  author    = {G., Pranav and Manivannan, P. V.},
+  booktitle = {International Conference on Advancements in Automation, Robotics and Sensing (ICAARS 2025)},
+  series    = {Lecture Notes of the Institute for Computer Sciences, Social Informatics and Telecommunications Engineering},
+  publisher = {Springer},
+  year      = {2025},
+  note      = {To appear}
+}`,
+  },
+]

@@ -18,8 +18,6 @@ glyph: 6DOF
 
 Pick up a block when all you have is one overhead camera and a click on the screen. Single-camera manipulation is unforgiving: an error in camera calibration turns into an error in the grasp, and errors compound through the whole pipeline.
 
-![The arm picking a block](pick)
-
 ## What we built
 
 - **Camera-to-robot calibration:** extrinsics from Perspective-n-Point on four AprilTags at known positions, and a homography to a top-down view so every pixel covers the same distance on the board.

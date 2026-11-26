@@ -18,8 +18,6 @@ glyph: AC
 
 Police set up temporary watchtowers and CCTV at events and crime scenes. A drone could do the same job faster, except that batteries last about 20 minutes. Sentry's goal was a drone a police team could deploy in under five minutes and leave in the air for hours.
 
-![Sentry in flight on its tether](flight)
-
 ## What I built
 
 - **Power comes up the tether.** Ground AC power travels up a reinforced power-and-data tether, and an onboard switch-mode power supply converts it to the DC rails for the motors and avionics. With no battery to swap, flight time is effectively unlimited.
@@ -30,8 +28,6 @@ Police set up temporary watchtowers and CCTV at events and crime scenes. A drone
 ## Results
 
 Validated fault-tolerant auto-landing on loss of ground power, and **8 hours of continuous flight at 15 ft**. In effect, it's a very over-engineered kite.
-
-![Ground station view](gcs)
 
 ## What I'd do differently
 

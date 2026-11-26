@@ -75,3 +75,19 @@ export function captionFromName(name: string): string {
   const s = name.replace(/^\d+[-_ ]*/, '').replace(/[-_]+/g, ' ').trim()
   return s ? s[0].toUpperCase() + s.slice(1) : ''
 }
+
+export type ReelItem = { src: string; kind: MediaKind; caption: string; poster?: string }
+
+/**
+ * Everything in public/media/<slug>/ except the cover (the thumbnail) and poster frames,
+ * in file-name order, for the project page's media reel. Name files 01-…, 02-… to set the order;
+ * the rest of the name becomes the caption.
+ */
+export function listReel(slug: string): ReelItem[] {
+  return listMedia(slug)
+    .filter((m) => {
+      const n = m.name.toLowerCase()
+      return n !== 'cover' && !n.endsWith('-poster')
+    })
+    .map((m) => ({ src: m.src, kind: m.kind, caption: captionFromName(m.name), poster: m.kind === 'video' ? posterFor(slug, m.name) : undefined }))
+}

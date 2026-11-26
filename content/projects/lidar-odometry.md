@@ -1,15 +1,14 @@
 ---
 title: Five ways to do LiDAR odometry on a budget
-summary: Calibrated a rotating single-beam LiDAR and benchmarked five scan-matching odometry methods on it. Became my first paper.
-result: Springer LNICST
+summary: Calibrated a rotating single-beam LiDAR and benchmarked five scan-matching odometry methods on it, from plain ICP to a grid branch-and-bound search.
+result: −25% drift
 where: Autonomous Vehicles Lab, IIT Madras
 when: May to Jul 2025
-role: First author. Calibration pipeline, all five algorithms, experiments, and analysis
+role: Calibration pipeline, all five algorithms, experiments, and analysis
 advisor: Prof. P.V. Manivannan
 stack: [Python, NumPy, SciPy, KD-trees, Arduino]
 tags: [Perception & Estimation]
-links:
-  - { label: Preprint (PDF), href: "/papers/lidar-odometry-preprint.pdf" }
+links: []
 featured: 2
 order: 2
 glyph: ICP
@@ -21,13 +20,9 @@ Commercial 2D LiDARs are accurate, and they're expensive. The lab had a cheaper 
 
 So there were two questions. First, how do you turn that stream of raw (distance, encoder count) pairs into a clean scan? Second, once you have scans, which odometry algorithm should you trust on hardware like this, and what does each one cost in runtime?
 
-![The rotating LiDAR rig](rig)
-
 ## What I built
 
 **Calibration pipeline.** The Hall sensor fires once per revolution, so it gives a zero-angle reference that doesn't drift. I segment the stream into full revolutions at each Hall transition, map encoder counts within that revolution linearly onto 0 to 2π, project into Cartesian coordinates, and apply the mounting offset. Because the reference resets every turn, angular error can't build up from one scan to the next. This builds on the calibration method of R. Rajesh and Prof. Manivannan, who designed the rig.
-
-![Ten consecutive calibrated scans](scans)
 
 **Five scan matchers in one evaluation harness**, chosen so that each represents one of the main families of 2D scan matching:
 
@@ -52,8 +47,6 @@ Rectangular-loop trajectory:
 | NDT | 0.08 m | 1.1° | ~80 ms |
 | Line features | 0.10 m | 1.3° | ~150 ms |
 | Grid branch-and-bound | **0.07 m** | **0.9°** | ~200 ms |
-
-![Estimated trajectories of all five methods against ground truth](trajectories)
 
 - **Feature-based ICP fixes plain ICP's main weakness.** Compared with standard ICP, it cut translational error by 25% and rotational error by 44%, and halved convergence failures (17 → 8 per 100 runs). Most of the gain comes from estimating yaw from the tangent pairs.
 - **The most accurate method is the slowest.** Grid search was best on accuracy but too slow for 10 Hz odometry. It's better suited to periodic relocalisation inside a SLAM back end.

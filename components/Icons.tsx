@@ -1,6 +1,16 @@
-// Small inline icons, so no icon library is needed.
+// Inline icons. The "doodle" ones are drawn slightly wobbly on purpose, to match the comic style.
 type P = { size?: number }
-const base = (size = 16) => ({ width: size, height: size, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.8, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const, 'aria-hidden': true })
+const base = (size = 21) => ({
+  width: size,
+  height: size,
+  viewBox: '0 0 24 24',
+  fill: 'none',
+  stroke: 'currentColor',
+  strokeWidth: 1.9,
+  strokeLinecap: 'round' as const,
+  strokeLinejoin: 'round' as const,
+  'aria-hidden': true,
+})
 
 export const GitHub = ({ size }: P) => (
   <svg {...base(size)}>
@@ -16,24 +26,8 @@ export const LinkedIn = ({ size }: P) => (
 )
 export const Mail = ({ size }: P) => (
   <svg {...base(size)}>
-    <rect x="3" y="5" width="18" height="14" rx="2" />
-    <path d="m3 7 9 6 9-6" />
-  </svg>
-)
-export const FileText = ({ size }: P) => (
-  <svg {...base(size)}>
-    <path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z" />
-    <path d="M14 3v6h6M8 13h8M8 17h5" />
-  </svg>
-)
-export const Arrow = ({ size }: P) => (
-  <svg {...base(size)}>
-    <path d="M5 12h14M13 6l6 6-6 6" />
-  </svg>
-)
-export const External = ({ size }: P) => (
-  <svg {...base(size)}>
-    <path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" />
+    <path d="M3.2 5.4c5.9-.5 11.8-.4 17.6.1.4 4.4.4 8.8-.1 13.2-5.8.4-11.6.4-17.4-.1-.5-4.4-.5-8.8-.1-13.2Z" />
+    <path d="m3.6 6.4 8.3 6.3 8.6-6.4" />
   </svg>
 )
 export const Sun = ({ size }: P) => (
@@ -45,5 +39,29 @@ export const Sun = ({ size }: P) => (
 export const Moon = ({ size }: P) => (
   <svg {...base(size)}>
     <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+  </svg>
+)
+export const Wrench = ({ size }: P) => (
+  <svg {...base(size)}>
+    <path d="M14.6 6.1a4.1 4.1 0 0 1 5.3-2.4l-2.6 2.7.4 2.3 2.2.5 2.6-2.6a4.2 4.2 0 0 1-5.4 5.2l-8.2 8.4a1.9 1.9 0 0 1-2.8-2.6l8.3-8.6c-.2-1-.1-2 .2-2.9Z" />
+    <path d="M5.2 18.6l.3.3" />
+  </svg>
+)
+export const Book = ({ size }: P) => (
+  <svg {...base(size)}>
+    <path d="M3.4 5.3c2.9-.9 5.8-.6 8.6 1 2.8-1.7 5.7-2 8.6-1.1.3 4.6.2 9.2-.2 13.8-2.8-.8-5.6-.5-8.4 1.1-2.8-1.5-5.6-1.8-8.4-1-.4-4.6-.5-9.2-.2-13.8Z" />
+    <path d="M12 6.4c-.2 4.5-.1 9 .1 13.6" />
+  </svg>
+)
+export const Target = ({ size }: P) => (
+  <svg {...base(size)}>
+    <path d="M12.2 3.1c5 .1 8.9 4.1 8.7 9.1-.2 4.8-4.2 8.6-9 8.5-4.9-.1-8.8-4.2-8.6-9.1.2-4.8 4.1-8.6 8.9-8.5Z" />
+    <path d="M12.1 7.6c2.5 0 4.4 2.1 4.3 4.6-.1 2.3-2.1 4.2-4.4 4.1-2.4-.1-4.3-2.1-4.2-4.5.1-2.4 2-4.2 4.3-4.2Z" />
+    <path d="M12 12.1 21.6 2.6M18.3 2.7l3.3-.1-.2 3.2" />
+  </svg>
+)
+export const External = ({ size }: P) => (
+  <svg {...base(size)}>
+    <path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" />
   </svg>
 )

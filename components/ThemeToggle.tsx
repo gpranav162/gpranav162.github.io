@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react'
 import { Moon, Sun } from './Icons'
 
-// Cycles light/dark. The initial theme is set before paint by the inline script in layout.tsx.
+// Flips light/dark. The initial theme is applied before paint by the inline script in layout.tsx.
 export default function ThemeToggle() {
   const [dark, setDark] = useState<boolean | null>(null)
 
@@ -22,7 +22,7 @@ export default function ThemeToggle() {
   }
 
   return (
-    <button className="icon-btn" onClick={toggle} aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'} title="Toggle theme">
+    <button className="icon" onClick={toggle} aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'} title="Toggle theme">
       {dark ? <Sun /> : <Moon />}
     </button>
   )

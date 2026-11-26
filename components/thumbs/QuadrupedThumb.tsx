@@ -18,7 +18,7 @@ export default function QuadrupedThumb() {
     const ground = (x: number) => groundBase - 10 * Math.sin(x * 0.045) - 7 * Math.sin(x * 0.11 + 1.3) - 14 * Math.exp(-(((x - W * 0.78) / 18) ** 2)) - 10 * Math.exp(-(((x - W * 0.2) / 14) ** 2))
 
     const bodyL = Math.min(W * 0.56, 180)
-    const L1 = Math.min(H * 0.14, W * 0.25, 80)
+    const L1 = Math.min(H * 0.2, W * 0.25, 80)
     const L2 = L1 * 0.95
     // walk toward the pointer, or pace back and forth when idle
     const goal = pointer ? pointer.x : W * (0.5 + 0.28 * Math.sin(now / 3200))

@@ -28,7 +28,6 @@ export default function Home() {
           <div className="now-list">
             <div className="now-head">
               <small>Now</small>
-              <span className="stamp">{now.lookingFor}</span>
             </div>
             {now.items.map((it) => {
               const Icon = icons[it.icon as keyof typeof icons]
@@ -47,11 +46,11 @@ export default function Home() {
       <Panel className="r2 m1" href="/about/" caption="About" fill={<Photo folder="about" name="headshot" glyph="PGR" alt="Portrait of Pranav Ganesh Ram" />} />
 
       {/* four live project panels: move your cursor over them */}
-      <Panel className="r2 m1" panelClass="playable" href="/projects/#quadruped-rl" label="Quadruped project" desc="Teaching a quadruped to walk blind" fill={<QuadrupedThumb />}>
-        <span className="play-hint">✋ move me</span>
-      </Panel>
-      <Panel className="c2" panelClass="playable" href="/projects/#opensim2mujoco" label="Open-Source Leg project" caption="opensim2mujoco · Open-Source Leg" capPos="br" fill={<GaitThumb />} style={{ minHeight: 280 }}>
+      <Panel className="r2 m1" panelClass="playable" href="/projects/#opensim2mujoco" label="Open-Source Leg project" caption="opensim2mujoco · Open-Source Leg" capPos="br" fill={<GaitThumb />}>
         <span className="play-hint">✋ scrub the gait cycle</span>
+      </Panel>
+      <Panel className="c2" panelClass="playable" href="/projects/#quadruped-rl" label="Quadruped project" desc="Teaching a quadruped to walk blind" fill={<QuadrupedThumb />} style={{ minHeight: 280 }}>
+        <span className="play-hint">✋ move me</span>
       </Panel>
       <Panel panelClass="playable" href="/projects/#lidar-odometry" label="LiDAR odometry project" caption="LiDAR odometry" capPos="br" fill={<LidarThumb />}>
         <span className="play-hint">✋ drive the scanner</span>

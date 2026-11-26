@@ -28,10 +28,12 @@ export default function GaitThumb() {
   const s = useRef({ p: 0 })
   const ref = useCanvas(({ ctx, W, H, dt, pointer, c }) => {
     const st = s.current
-    const legW = Math.min(W * 0.34, 260)
-    const plotX = legW + 20
+    // tall panel: leg on top, plot underneath; wide panel: leg left, plot right
+    const portrait = H > W * 1.15
+    const legW = portrait ? W : Math.min(W * 0.34, 260)
+    const plotX = portrait ? 22 : legW + 20
     const plotW = W - plotX - 22
-    if (pointer && pointer.x > plotX) st.p = Math.max(0, Math.min(99.9, ((pointer.x - plotX) / plotW) * 100))
+    if (pointer && (portrait || pointer.x > plotX)) st.p = Math.max(0, Math.min(99.9, ((pointer.x - plotX) / plotW) * 100))
     else st.p = (st.p + dt * 85) % 100
     const p = st.p
     const deg = Math.PI / 180
@@ -39,9 +41,9 @@ export default function GaitThumb() {
     ctx.clearRect(0, 0, W, H)
 
     // ── leg ──
-    const L = Math.min(H * 0.31, legW * 0.5)
-    const hx = legW * 0.48
-    const hy = H * 0.1
+    const L = portrait ? Math.min(H * 0.17, W * 0.36) : Math.min(H * 0.31, legW * 0.5)
+    const hx = legW * (portrait ? 0.44 : 0.48)
+    const hy = H * (portrait ? 0.09 : 0.1)
     const hip = curve(HIP, p) * deg
     const knee = curve(KNEE, p) * deg
     const ankle = curve(ANKLE, p) * deg
@@ -114,8 +116,8 @@ export default function GaitThumb() {
     }
 
     // ── plot ──
-    const top = H * 0.16
-    const ph = H * 0.6
+    const top = portrait ? H * 0.58 : H * 0.16
+    const ph = portrait ? H * 0.25 : H * 0.6
     const lo = -25
     const hi = 70
     const Y = (v: number) => top + ph - ((v - lo) / (hi - lo)) * ph

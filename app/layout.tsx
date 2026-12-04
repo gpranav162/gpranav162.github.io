@@ -1,14 +1,14 @@
 import './globals.css'
 import type { Metadata, Viewport } from 'next'
-import { Gochi_Hand, Bangers, Barlow_Condensed, Inter } from 'next/font/google'
+import { Handlee, Bangers, Barlow_Condensed, Alegreya } from 'next/font/google'
 import Sidebar from '@/components/Sidebar'
 import Footer from '@/components/Footer'
 import { site } from '@/content/site'
 
-const hand = Gochi_Hand({ subsets: ['latin'], weight: '400', variable: '--font-hand', display: 'swap' })
+const hand = Handlee({ subsets: ['latin'], weight: '400', variable: '--font-hand', display: 'swap' })
 const comic = Bangers({ subsets: ['latin'], weight: '400', variable: '--font-comic', display: 'swap' })
 const cond = Barlow_Condensed({ subsets: ['latin'], weight: ['600', '700'], variable: '--font-cond', display: 'swap' })
-const read = Inter({ subsets: ['latin'], variable: '--font-read', display: 'swap' })
+const read = Alegreya({ subsets: ['latin'], variable: '--font-read', display: 'swap' })
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
